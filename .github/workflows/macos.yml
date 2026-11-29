@@ -11,11 +11,21 @@ on:
         default: false
         type: boolean
 
+permissions:
+  contents: read
+
 jobs:
   build-and-test:
-    runs-on: macos-15
+    runs-on: macos-26
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Toolchain versions
+        run: |
+          xcodebuild -version
+          swift --version
+          swift format --version
       - name: Check Swift formatting
         run: swift format lint --strict Sources/*.swift Tests/*.swift
       - name: Check shell scripts
@@ -24,12 +34,21 @@ jobs:
         run: ./Tests/run-tests.sh
       - name: Build app
         run: ./build.sh --output "$RUNNER_TEMP/CoreGuard.app"
+      - name: Verify app architecture
+        run: test "$(lipo -archs "$RUNNER_TEMP/CoreGuard.app/Contents/MacOS/CoreGuard")" = arm64
 
   live-tor-release-check:
     if: github.event_name == 'workflow_dispatch' && inputs.run_live_tor
-    runs-on: macos-15
+    runs-on: macos-26
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Toolchain versions
+        run: |
+          xcodebuild -version
+          swift --version
+          swift format --version
       - name: Install Tor
         run: brew install tor
       - name: Check live Tor compatibility
