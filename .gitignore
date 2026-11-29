@@ -1,0 +1,41 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Build outputs
+/build/
+/Archive/
+/CoreGuard.app/
+/DerivedData/
+.build/
+*.app
+*.dSYM
+*.xcarchive
+*.pkg
+*.zip
+
+# Xcode user-specific files
+xcuserdata/
+*.xcuserstate
+*.xccheckout
+*.xcscmblueprint
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.p12
+*.p8
+*.mobileprovision
+*.provisionprofile
+*.key
+*.pem
+.cookie
+control_auth_cookie
+
+# Temporary files
+*.log
+*.tmp
+*.swp
+*~

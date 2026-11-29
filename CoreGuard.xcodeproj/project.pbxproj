@@ -1,0 +1,423 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+		29B68977E52C4709B0E056EB /* CoreGuardDashboardPlacement.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = CoreGuardDashboardPlacement.swift;
+			sourceTree = "<group>";
+		};
+		BA1FA39B0FFA425E86DB95C7 /* CoreGuardDashboardPlacement.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 29B68977E52C4709B0E056EB;
+		};
+		6CD9125EBAE82774AB9955C1 /* bitcoin128.png */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = image.png;
+			path = "bitcoin128.png";
+			sourceTree = "<group>";
+		};
+		0A7E252398BD25B8C3B68823 /* bitcoin128.png in Resources */ = {
+			isa = PBXBuildFile;
+			fileRef = 6CD9125EBAE82774AB9955C1;
+		};
+		527A5F991FD56A3F07DC73D5 /* BitcoinCore-COPYING.txt */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text;
+			path = "BitcoinCore-COPYING.txt";
+			sourceTree = "<group>";
+		};
+		FE2A63CE0D4FF42EC791079A /* BitcoinCore-COPYING.txt in Resources */ = {
+			isa = PBXBuildFile;
+			fileRef = 527A5F991FD56A3F07DC73D5;
+		};
+		3FE1F481FF0C116D46FA1F7B /* ASSETS.txt */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text;
+			path = "ASSETS.txt";
+			sourceTree = "<group>";
+		};
+		47E6BF9C7C972C50ADAF9090 /* ASSETS.txt in Resources */ = {
+			isa = PBXBuildFile;
+			fileRef = 3FE1F481FF0C116D46FA1F7B;
+		};
+		253B65A1916819257F98B40A /* build Sources/BitcoinCoreRPC.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 8F9EE526F79B3A2E2264F9D1;
+		};
+		5CE8FD6413EA32A270751340 /* build Sources/CoreGuardApp.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = DF1CBB7DA7693A463A82FAD6;
+		};
+		5710B7458961371BBC513351 /* build Sources/CoreGuardConfiguration.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 50E7B5565FC72D629F7B7F89;
+		};
+		8364BF177A8C44D28D98763F /* build Sources/CoreGuardDashboardHistory.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 68133AFB838D46A0AFDB3F90;
+		};
+		B7DC0E87CBB077B773819B89 /* build Sources/CoreGuardDashboard.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 1D5D6A370D69E566D2605B63;
+		};
+		3579AEE54C0C95F45FA90272 /* build Sources/CoreGuardDataCollector.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = D60F0DA76E50750F91FE7B89;
+		};
+		183AA1CB7DCD4E5416AA74AC /* build Sources/CoreGuardFeatures.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 4E691A2C07AD7D8D717926A8;
+		};
+		CF6DBF156A96454BA3A4C338 /* build Sources/CoreGuardAlerts.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 0510169D9E3944998FEA3BE2;
+		};
+		29D438381733562A69A6C56D /* build Sources/CoreGuardNotificationSender.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = B747D567E8F23985C100DA4A;
+		};
+		B084A9FFF06F77E9D182FC03 /* build Sources/CoreGuardPeerSummary.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 277761A91CBAD387BFA14CEB;
+		};
+		64FC7E55B4E97E316BD476AD /* build Sources/CoreGuardPreferences.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = B7C07A4203C0C5FAADF4B9EC;
+		};
+		C4AD29AEA82A10F99938CB8B /* build Sources/CoreGuardProxyProbe.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 1485A58C79350F7D35660C35;
+		};
+		10D02522A64D1F18CCD619DC /* build Sources/CoreGuardSettingsModel.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = B57D8F9E741354C4B317A254;
+		};
+		C003BD175E4F71D555238078 /* build Sources/CoreGuardTorPeerInspector.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = CA5DABC56DB378119CAC28A3;
+		};
+		C9B5A7A628FD594895C4D6A4 /* build Sources/NodeMonitor.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 3A5938AA157ED3ACD8A52CEA;
+		};
+		FF010A7C0656385293F687C2 /* build resource 05B3ABF2579A5EB66403CD78 */ = {
+			isa = PBXBuildFile;
+			fileRef = 05B3ABF2579A5EB66403CD78;
+		};
+		4E74E969CB855E308C93F459 /* build resource C2D4B446A44CE54FAB8E0115 */ = {
+			isa = PBXBuildFile;
+			fileRef = C2D4B446A44CE54FAB8E0115;
+		};
+		5595C14D165BD552279AA056 /* build resource E967D16DAE74A49B5E0E0512 */ = {
+			isa = PBXBuildFile;
+			fileRef = E967D16DAE74A49B5E0E0512;
+		};
+		8F9EE526F79B3A2E2264F9D1 /* Sources/BitcoinCoreRPC.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "BitcoinCoreRPC.swift";
+			sourceTree = "<group>";
+		};
+		DF1CBB7DA7693A463A82FAD6 /* Sources/CoreGuardApp.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "CoreGuardApp.swift";
+			sourceTree = "<group>";
+		};
+		50E7B5565FC72D629F7B7F89 /* Sources/CoreGuardConfiguration.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "CoreGuardConfiguration.swift";
+			sourceTree = "<group>";
+		};
+		68133AFB838D46A0AFDB3F90 /* Sources/CoreGuardDashboardHistory.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "CoreGuardDashboardHistory.swift";
+			sourceTree = "<group>";
+		};
+		1D5D6A370D69E566D2605B63 /* Sources/CoreGuardDashboard.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "CoreGuardDashboard.swift";
+			sourceTree = "<group>";
+		};
+		D60F0DA76E50750F91FE7B89 /* Sources/CoreGuardDataCollector.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "CoreGuardDataCollector.swift";
+			sourceTree = "<group>";
+		};
+		4E691A2C07AD7D8D717926A8 /* Sources/CoreGuardFeatures.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "CoreGuardFeatures.swift";
+			sourceTree = "<group>";
+		};
+		0510169D9E3944998FEA3BE2 /* Sources/CoreGuardAlerts.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "CoreGuardAlerts.swift";
+			sourceTree = "<group>";
+		};
+		B747D567E8F23985C100DA4A /* Sources/CoreGuardNotificationSender.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "CoreGuardNotificationSender.swift";
+			sourceTree = "<group>";
+		};
+		277761A91CBAD387BFA14CEB /* Sources/CoreGuardPeerSummary.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "CoreGuardPeerSummary.swift";
+			sourceTree = "<group>";
+		};
+		B7C07A4203C0C5FAADF4B9EC /* Sources/CoreGuardPreferences.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "CoreGuardPreferences.swift";
+			sourceTree = "<group>";
+		};
+		1485A58C79350F7D35660C35 /* Sources/CoreGuardProxyProbe.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "CoreGuardProxyProbe.swift";
+			sourceTree = "<group>";
+		};
+		B57D8F9E741354C4B317A254 /* Sources/CoreGuardSettingsModel.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "CoreGuardSettingsModel.swift";
+			sourceTree = "<group>";
+		};
+		CA5DABC56DB378119CAC28A3 /* Sources/CoreGuardTorPeerInspector.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "CoreGuardTorPeerInspector.swift";
+			sourceTree = "<group>";
+		};
+		3A5938AA157ED3ACD8A52CEA /* Sources/NodeMonitor.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "NodeMonitor.swift";
+			sourceTree = "<group>";
+		};
+		CCB32DA757F8CB91EA8A9F9D /* entitlements */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.entitlements;
+			path = CoreGuard.entitlements;
+			sourceTree = "<group>";
+		};
+		C2D4B446A44CE54FAB8E0115 /* icon */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = image.icns;
+			path = CoreGuard.icns;
+			sourceTree = "<group>";
+		};
+		05B3ABF2579A5EB66403CD78 /* manifest */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.xml;
+			path = PrivacyInfo.xcprivacy;
+			sourceTree = "<group>";
+		};
+		9CEEC13202AFBF12EE3ABB99 /* plist */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			path = Info.plist;
+			sourceTree = "<group>";
+		};
+		A8792157CB4F27FB949C035F /* product */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = CoreGuard.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		F7B3443242C1A19DB85BD13C /* strings da */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.strings;
+			path = "da.lproj/Localizable.strings";
+			name = "da";
+			sourceTree = "<group>";
+		};
+		A37D52F3AD4C0BB78BA871EF /* strings de */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.strings;
+			path = "de.lproj/Localizable.strings";
+			name = "de";
+			sourceTree = "<group>";
+		};
+		D85B107CDAFAEC042D729BB0 /* strings es */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.strings;
+			path = "es.lproj/Localizable.strings";
+			name = "es";
+			sourceTree = "<group>";
+		};
+		617B7C2D4260D6B105F6CA87 /* strings fr */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.strings;
+			path = "fr.lproj/Localizable.strings";
+			name = "fr";
+			sourceTree = "<group>";
+		};
+		E6C970AB19D4DDB5757807DF /* strings it */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.strings;
+			path = "it.lproj/Localizable.strings";
+			name = "it";
+			sourceTree = "<group>";
+		};
+		3301D2D026F8829E128D9FDD /* strings ja */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.strings;
+			path = "ja.lproj/Localizable.strings";
+			name = "ja";
+			sourceTree = "<group>";
+		};
+		ACA3ADE327F1DEEA065FBE8B /* strings nb */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.strings;
+			path = "nb.lproj/Localizable.strings";
+			name = "nb";
+			sourceTree = "<group>";
+		};
+		354A886C048EB93651BC8ABE /* strings nl */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.strings;
+			path = "nl.lproj/Localizable.strings";
+			name = "nl";
+			sourceTree = "<group>";
+		};
+		1D6654E68DFF344A638DBC93 /* strings pt */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.strings;
+			path = "pt.lproj/Localizable.strings";
+			name = "pt";
+			sourceTree = "<group>";
+		};
+		EC4A0B161CDC91EF60F14689 /* strings sv */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.strings;
+			path = "sv.lproj/Localizable.strings";
+			name = "sv";
+			sourceTree = "<group>";
+		};
+		A84878D9596893479965B785 /* strings zh-Hans */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.strings;
+			path = "zh-Hans.lproj/Localizable.strings";
+			name = "zh-Hans";
+			sourceTree = "<group>";
+		};
+		2381D4B84C93B58712E1DC25 /* Frameworks phase */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AD936FCBED631FA67E05C3EA /* group */ = {
+			isa = PBXGroup;
+			sourceTree = "<group>";
+			children = (878A52FC5FF6A57D50B7B870, 41D311A605520FC7B8B9A980, 9CEEC13202AFBF12EE3ABB99, CCB32DA757F8CB91EA8A9F9D, 0A3E27B8CA818264D75C8D81);
+		};
+		0A3E27B8CA818264D75C8D81 /* products */ = {
+			isa = PBXGroup;
+			name = Products;
+			sourceTree = "<group>";
+			children = (A8792157CB4F27FB949C035F);
+		};
+		41D311A605520FC7B8B9A980 /* resources */ = {
+			isa = PBXGroup;
+			path = Resources;
+			sourceTree = "<group>";
+			children = (E967D16DAE74A49B5E0E0512, C2D4B446A44CE54FAB8E0115, 05B3ABF2579A5EB66403CD78, 6CD9125EBAE82774AB9955C1, 527A5F991FD56A3F07DC73D5, 3FE1F481FF0C116D46FA1F7B);
+		};
+		878A52FC5FF6A57D50B7B870 /* sources */ = {
+			isa = PBXGroup;
+			path = Sources;
+			sourceTree = "<group>";
+			children = (8F9EE526F79B3A2E2264F9D1, DF1CBB7DA7693A463A82FAD6, 50E7B5565FC72D629F7B7F89, 1D5D6A370D69E566D2605B63, 68133AFB838D46A0AFDB3F90, 29B68977E52C4709B0E056EB, D60F0DA76E50750F91FE7B89, 4E691A2C07AD7D8D717926A8, B747D567E8F23985C100DA4A, 0510169D9E3944998FEA3BE2, 277761A91CBAD387BFA14CEB, B7C07A4203C0C5FAADF4B9EC, 1485A58C79350F7D35660C35, B57D8F9E741354C4B317A254, CA5DABC56DB378119CAC28A3, 3A5938AA157ED3ACD8A52CEA);
+		};
+		A172CEDCAE47474B615C54D5 /* app */ = {
+			isa = PBXNativeTarget;
+			name = CoreGuard;
+			productName = CoreGuard;
+			productReference = A8792157CB4F27FB949C035F;
+			productType = "com.apple.product-type.application";
+			buildConfigurationList = 300D2D7D78DB9653171A2470;
+			buildPhases = (C254B250C2B8ACAB56926D21, 2381D4B84C93B58712E1DC25, E9D7C1DC59D09A9243A83968);
+			buildRules = ();
+			dependencies = ();
+		};
+		244210E48437B6556980A702 /* project */ = {
+			isa = PBXProject;
+			attributes = { LastUpgradeCheck = 2600; };
+			buildConfigurationList = 3272F1BBB690DF71C98A5F04;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, "da", "de", "es", "fr", "it", "ja", "nb", "nl", "pt", "sv", "zh-Hans");
+			mainGroup = AD936FCBED631FA67E05C3EA;
+			productRefGroup = 0A3E27B8CA818264D75C8D81;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (A172CEDCAE47474B615C54D5);
+		};
+		E9D7C1DC59D09A9243A83968 /* Resources phase */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (5595C14D165BD552279AA056, 4E74E969CB855E308C93F459, FF010A7C0656385293F687C2, 0A7E252398BD25B8C3B68823, FE2A63CE0D4FF42EC791079A, 47E6BF9C7C972C50ADAF9090);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C254B250C2B8ACAB56926D21 /* Sources phase */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (253B65A1916819257F98B40A, 5CE8FD6413EA32A270751340, 5710B7458961371BBC513351, B7DC0E87CBB077B773819B89, 8364BF177A8C44D28D98763F, BA1FA39B0FFA425E86DB95C7, 3579AEE54C0C95F45FA90272, 183AA1CB7DCD4E5416AA74AC, 29D438381733562A69A6C56D, CF6DBF156A96454BA3A4C338, B084A9FFF06F77E9D182FC03, 64FC7E55B4E97E316BD476AD, C4AD29AEA82A10F99938CB8B, 10D02522A64D1F18CCD619DC, C003BD175E4F71D555238078, C9B5A7A628FD594895C4D6A4);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E967D16DAE74A49B5E0E0512 /* strings */ = {
+			isa = PBXVariantGroup;
+			name = "Localizable.strings";
+			children = (F7B3443242C1A19DB85BD13C, A37D52F3AD4C0BB78BA871EF, D85B107CDAFAEC042D729BB0, 617B7C2D4260D6B105F6CA87, E6C970AB19D4DDB5757807DF, 3301D2D026F8829E128D9FDD, ACA3ADE327F1DEEA065FBE8B, 354A886C048EB93651BC8ABE, 1D6654E68DFF344A638DBC93, EC4A0B161CDC91EF60F14689, A84878D9596893479965B785);
+			sourceTree = "<group>";
+		};
+		834208523878C3528B39DFB0 /* applicationDebug */ = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			buildSettings = { CODE_SIGN_STYLE = Automatic; CODE_SIGN_ENTITLEMENTS = CoreGuard.entitlements; ENABLE_APP_SANDBOX = YES; ENABLE_HARDENED_RUNTIME = YES; ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES; INFOPLIST_FILE = Info.plist; GENERATE_INFOPLIST_FILE = NO; PRODUCT_BUNDLE_IDENTIFIER = dk.coreguard.app; PRODUCT_NAME = CoreGuard; CURRENT_PROJECT_VERSION = 16; MARKETING_VERSION = 1.0; SWIFT_EMIT_LOC_STRINGS = YES; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG; };
+		};
+		5D95C8EA06937794DEE76139 /* applicationRelease */ = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			buildSettings = { CODE_SIGN_STYLE = Automatic; CODE_SIGN_ENTITLEMENTS = CoreGuard.entitlements; ENABLE_APP_SANDBOX = YES; ENABLE_HARDENED_RUNTIME = YES; ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES; INFOPLIST_FILE = Info.plist; GENERATE_INFOPLIST_FILE = NO; PRODUCT_BUNDLE_IDENTIFIER = dk.coreguard.app; PRODUCT_NAME = CoreGuard; CURRENT_PROJECT_VERSION = 16; MARKETING_VERSION = 1.0; SWIFT_EMIT_LOC_STRINGS = YES; SWIFT_OPTIMIZATION_LEVEL = "-O"; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym"; };
+		};
+		73EBF6644258C120893E685D /* projectDebug */ = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			buildSettings = { SDKROOT = macosx; MACOSX_DEPLOYMENT_TARGET = 14.0; ARCHS = arm64; SWIFT_VERSION = 6.0; ALWAYS_SEARCH_USER_PATHS = NO; ENABLE_USER_SCRIPT_SANDBOXING = YES; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG; };
+		};
+		0B0C687DF8B6B8DC790B519C /* projectRelease */ = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			buildSettings = { SDKROOT = macosx; MACOSX_DEPLOYMENT_TARGET = 14.0; ARCHS = arm64; SWIFT_VERSION = 6.0; ALWAYS_SEARCH_USER_PATHS = NO; ENABLE_USER_SCRIPT_SANDBOXING = YES; SWIFT_OPTIMIZATION_LEVEL = "-O"; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym"; };
+		};
+		300D2D7D78DB9653171A2470 /* application configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (834208523878C3528B39DFB0, 5D95C8EA06937794DEE76139);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		3272F1BBB690DF71C98A5F04 /* project configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (73EBF6644258C120893E685D, 0B0C687DF8B6B8DC790B519C);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+	};
+	rootObject = 244210E48437B6556980A702;
+}

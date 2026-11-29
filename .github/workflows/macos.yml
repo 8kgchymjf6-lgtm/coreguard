@@ -1,0 +1,36 @@
+name: macOS checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      run_live_tor:
+        description: Run the opt-in live Tor compatibility check
+        required: false
+        default: false
+        type: boolean
+
+jobs:
+  build-and-test:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Swift formatting
+        run: swift format lint --strict Sources/*.swift Tests/*.swift
+      - name: Check shell scripts
+        run: for file in Tests/*.sh build.sh release.sh; do bash -n "$file"; done
+      - name: Run tests
+        run: ./Tests/run-tests.sh
+      - name: Build app
+        run: ./build.sh --output "$RUNNER_TEMP/CoreGuard.app"
+
+  live-tor-release-check:
+    if: github.event_name == 'workflow_dispatch' && inputs.run_live_tor
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Tor
+        run: brew install tor
+      - name: Check live Tor compatibility
+        run: COREGUARD_RUN_LIVE_TOR=1 ./Tests/run-tor-live-integration-tests.sh
