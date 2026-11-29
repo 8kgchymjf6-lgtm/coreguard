@@ -2,7 +2,7 @@
 set -euo pipefail
 
 if (($# < 2 || $# > 3)); then
-    echo "Usage: ./release.sh APP_PATH KEYCHAIN_PROFILE [OUTPUT_ZIP]" >&2
+    echo "Usage: ./scripts/release.sh APP_PATH KEYCHAIN_PROFILE [OUTPUT_ZIP]" >&2
     exit 2
 fi
 
