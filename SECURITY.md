@@ -4,8 +4,9 @@
 
 Do not disclose exploitable vulnerabilities in public issues.
 
-Private vulnerability reporting through GitHub is planned
-and must be enabled and verified before public release.
+GitHub Private Vulnerability Reporting is not yet enabled.
+Do not publish exploitable vulnerabilities in public issues.
+It must be enabled and verified when the repository becomes public.
 
 Never include authentication cookies, wallet credentials,
 private keys, seed phrases or unnecessary personal data.
