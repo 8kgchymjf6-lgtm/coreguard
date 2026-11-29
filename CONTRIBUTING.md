@@ -23,6 +23,10 @@ Contributions are welcome.
 - Keep changes focused and documented.
 - Never include credentials or personal information.
 
+## Local validation
+
+Run `./build.sh`, `./Tests/run-tests.sh` and `./Tests/run-localization-tests.sh` before submitting changes. Live Tor integration is optional and requires a compatible local environment.
+
 ## Pull requests
 
 Explain the purpose of the change, its implementation
