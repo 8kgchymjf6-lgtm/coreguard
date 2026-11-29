@@ -4,6 +4,14 @@ CoreGuard is a macOS menu bar app for viewing Bitcoin Core node status.
 
 CoreGuard targets Apple Silicon only (`arm64-apple-macos14.0`). Intel Macs are not supported.
 
+## Download
+
+[CoreGuard 1.0 (Build 16)](https://github.com/8kgchymjf6-lgtm/coreguard/releases/tag/v1.0) is available free of charge under the MIT License.
+
+Download the arm64 ZIP, verify its SHA-256 checksum against SHA256SUMS.txt, extract it and move CoreGuard.app to Applications. The current release is ad hoc signed, not Apple-notarized; Gatekeeper may prevent it from opening. Do not disable system-wide security protections. Building from source is also supported.
+
+[Official website](https://8kgchymjf6-lgtm.github.io/coreguard-website/) · [Community support](https://github.com/8kgchymjf6-lgtm/coreguard/issues)
+
 ## Connect to a node
 
 1. Start the Bitcoin Core node you want to monitor on this Mac. If you use Bitcoin Core's graphical app, enable RPC with `server=1` in `bitcoin.conf` and restart Bitcoin Core.
@@ -25,7 +33,7 @@ The shell build writes an ad-hoc-signed, sandboxed app to `build/CoreGuard.app`.
 
 The full suite uses local mock SOCKS5 and Tor ControlPort listeners. In an environment that blocks listening sockets, use `./Tests/run-tests.sh --rpc-only` and the separate settings, notification, and Tor correlation test scripts. To opt into a live Tor protocol check, run `COREGUARD_RUN_LIVE_TOR=1 ./Tests/run-tor-live-integration-tests.sh`. The separate macOS notification check sends one test notification only when authorization is already enabled.
 
-## Mac App Store
+## Optional future Mac App Store distribution
 
 1. Open `CoreGuard.xcodeproj` in Xcode. Under **Signing & Capabilities**, select the Apple Developer team that will publish CoreGuard and verify that it can register or use `dk.coreguard.app`. The project selects the Utilities category and enables App Sandbox.
 2. Set `NSHumanReadableCopyright` in `Info.plist` using the verified publisher name. Build and run the shared **CoreGuard** scheme on a Mac with an existing node.
