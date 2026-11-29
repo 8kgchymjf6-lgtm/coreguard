@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 
-PROJECT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 INSTALL_DIR="${COREGUARD_INSTALL_DIR:-$HOME/Applications/CoreGuard}"
 TARGET_APP="$INSTALL_DIR/CoreGuard.app"
 MODE="build"
@@ -30,13 +30,13 @@ while (($#)); do
             shift 2
             ;;
         --help)
-            echo "Usage: ./build.sh [--install] [--output APP_PATH]"
+            echo "Usage: ./scripts/build.sh [--install] [--output APP_PATH]"
             echo "Default: build to $OUTPUT_APP without installing."
             exit 0
             ;;
         *)
             echo "Unknown option: $1" >&2
-            echo "Usage: ./build.sh [--install] [--output APP_PATH]" >&2
+            echo "Usage: ./scripts/build.sh [--install] [--output APP_PATH]" >&2
             exit 2
             ;;
     esac
@@ -102,7 +102,7 @@ fi
 
 /bin/cp "$PROJECT_DIR/Info.plist" "$STAGED_APP/Contents/Info.plist"
 /bin/cp "$PROJECT_DIR/PkgInfo" "$STAGED_APP/Contents/PkgInfo"
-/bin/cp "$PROJECT_DIR/Resources/"{CoreGuard.icns,bitcoin128.png,BitcoinCore-COPYING.txt,ASSETS.txt} "$STAGED_APP/Contents/Resources/"
+/bin/cp "$PROJECT_DIR/Resources/"{CoreGuard.icns,bitcoin-128.png,BitcoinCore-COPYING.txt,ASSETS.txt} "$STAGED_APP/Contents/Resources/"
 /bin/cp "$PROJECT_DIR/Resources/PrivacyInfo.xcprivacy" "$STAGED_APP/Contents/Resources/"
 for localization in "$PROJECT_DIR"/Resources/*.lproj; do
     /usr/bin/ditto "$localization" "$STAGED_APP/Contents/Resources/$(/usr/bin/basename "$localization")"

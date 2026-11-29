@@ -3,7 +3,7 @@ import Darwin
 import SwiftUI
 
 enum CGAssets {
-    static let bitcoinLogo = Bundle.main.url(forResource: "bitcoin128", withExtension: "png")
+    static let bitcoinLogo = Bundle.main.url(forResource: "bitcoin-128", withExtension: "png")
         .flatMap(NSImage.init(contentsOf:))
 
     static let coreGuardLogo: NSImage? = {

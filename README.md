@@ -46,7 +46,7 @@ Use **Settings → Node → Tor integration** to select a ControlPort cookie fil
 ## Build and test
 
 ```sh
-./build.sh
+./scripts/build.sh
 ./Tests/run-tests.sh
 ```
 
@@ -78,7 +78,7 @@ For live circuit status, CoreGuard connects only to the loopback Tor ControlPort
 
 When Bitcoin Core is unavailable, automatic RPC retries back off from 5 seconds up to 60 seconds. A manual Refresh bypasses the delay. The Tor Control row identifies common local ControlPort, authentication, and SOCKS-listener configuration problems separately.
 
-For Tor ControlPort setup and troubleshooting, see [docs/TOR-SETUP.md](docs/TOR-SETUP.md).
+For Tor ControlPort setup and troubleshooting, see [docs/tor-setup.md](docs/tor-setup.md).
 
 The Actions workflow has an optional manual **Run the opt-in live Tor compatibility check** input. Enable it when dispatching the workflow to install Tor and run the live compatibility test; routine CI does not start Tor for this check.
 
@@ -87,7 +87,7 @@ Bitcoin Core warnings from `getblockchaininfo` and `getnetworkinfo` change the m
 
 ## Development and contribution
 
-See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), and the [optional Mac App Store distribution guide](docs/APP-STORE.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), and the [optional Mac App Store distribution guide](docs/app-store.md).
 
 ## Open source
 

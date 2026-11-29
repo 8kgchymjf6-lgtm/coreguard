@@ -20,4 +20,4 @@ printf '%s\n' "$review_data"
 3. Open the menu bar panel to verify the dashboard. The node starts with no peers, which can be expected in this isolated setup.
 4. To finish, stop the isolated node with `bitcoin-cli -regtest -datadir="$review_data" stop` in the same shell.
 
-For direct distribution, `release.sh` supports notarizing a Developer ID-signed build.
+For direct distribution, `scripts/release.sh` supports notarizing a Developer ID-signed build.

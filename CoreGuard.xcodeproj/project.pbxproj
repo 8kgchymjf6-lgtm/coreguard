@@ -14,13 +14,13 @@
 			isa = PBXBuildFile;
 			fileRef = 29B68977E52C4709B0E056EB;
 		};
-		6CD9125EBAE82774AB9955C1 /* bitcoin128.png */ = {
+		6CD9125EBAE82774AB9955C1 /* bitcoin-128.png */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = image.png;
-			path = "bitcoin128.png";
+			path = "bitcoin-128.png";
 			sourceTree = "<group>";
 		};
-		0A7E252398BD25B8C3B68823 /* bitcoin128.png in Resources */ = {
+		0A7E252398BD25B8C3B68823 /* bitcoin-128.png in Resources */ = {
 			isa = PBXBuildFile;
 			fileRef = 6CD9125EBAE82774AB9955C1;
 		};
