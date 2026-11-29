@@ -95,5 +95,5 @@ MIT License. See [LICENSE](LICENSE).
 
 Existing third-party rights and notices remain applicable.
 
-Project repository (planned):
+Project repository:
 https://github.com/8kgchymjf6-lgtm/coreguard
