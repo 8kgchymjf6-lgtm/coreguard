@@ -4,9 +4,7 @@
 
 Do not disclose exploitable vulnerabilities in public issues.
 
-GitHub Private Vulnerability Reporting is not yet enabled.
-Do not publish exploitable vulnerabilities in public issues.
-It must be enabled and verified when the repository becomes public.
+Use [GitHub Private Vulnerability Reporting](https://github.com/8kgchymjf6-lgtm/coreguard/security/advisories/new) to report security vulnerabilities privately.
 
 Never include authentication cookies, wallet credentials,
 private keys, seed phrases or unnecessary personal data.
