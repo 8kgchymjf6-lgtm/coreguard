@@ -87,7 +87,7 @@ Bitcoin Core warnings from `getblockchaininfo` and `getnetworkinfo` change the m
 
 ## Development and contribution
 
-See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), and the [optional Mac App Store distribution guide](docs/app-store.md).
+See the [contribution guide](CONTRIBUTING.md) for build and test instructions and the [security policy](SECURITY.md) for private vulnerability reporting. The [Mac App Store guide](docs/app-store.md) covers optional distribution.
 
 ## Open source
 
