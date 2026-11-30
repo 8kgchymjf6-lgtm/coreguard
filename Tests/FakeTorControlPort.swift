@@ -308,7 +308,8 @@ final class FakeTorControlPort: @unchecked Sendable {
                 subscribed.signal()
                 if shouldFloodStreams() {
                     for id in 1...4_097 {
-                        let event = "650 STREAM \(id) NEW 0 peer.onion:8333 "
+                        let event =
+                            "650 STREAM \(id) NEW 0 peer.onion:8333 "
                             + "SOURCE_ADDR=127.0.0.1:41000\r\n"
                         guard send(event, to: client) else { return }
                     }
