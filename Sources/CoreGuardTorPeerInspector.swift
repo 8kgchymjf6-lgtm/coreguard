@@ -623,18 +623,18 @@ final class TorControlConnection {
             guard let baseAddress = buffer.baseAddress else { throw TorControlError.writeFailed }
             var sent = 0
             while sent < buffer.count {
-                guard DispatchTime.now().uptimeNanoseconds < deadline else {
+                guard try waitForIO(Int16(POLLOUT), deadline: deadline) else {
                     throw TorControlError.writeFailed
                 }
                 let count = Darwin.send(
                     descriptor,
                     baseAddress.advanced(by: sent),
                     buffer.count - sent,
-                    0
+                    MSG_DONTWAIT
                 )
                 if count > 0 {
                     sent += count
-                } else if errno != EINTR {
+                } else if count == 0 || (errno != EINTR && errno != EAGAIN && errno != EWOULDBLOCK) {
                     throw TorControlError.writeFailed
                 }
             }
@@ -693,11 +693,15 @@ final class TorControlConnection {
     private func readLine(deadline: UInt64? = nil) throws -> String {
         var bytes = bufferedLineBytes
         while bytes.count < Self.maximumLineBytes {
-            if let deadline, DispatchTime.now().uptimeNanoseconds >= deadline {
+            if let deadline, try !waitForIO(Int16(POLLIN), deadline: deadline) {
                 throw TorControlError.readTimedOut
             }
             var byte: UInt8 = 0
-            let count = Darwin.recv(descriptor, &byte, 1, 0)
+            let flags = deadline == nil ? 0 : MSG_DONTWAIT
+            let count = Darwin.recv(descriptor, &byte, 1, flags)
+            if let deadline, DispatchTime.now().uptimeNanoseconds >= deadline {
+                throw TorControlError.readTimedOut
+            }
             if count == 1 {
                 if byte == 0x0A {
                     if bytes.last == 0x0D { bytes.removeLast() }
@@ -708,6 +712,7 @@ final class TorControlConnection {
             } else if count < 0 && errno == EINTR {
                 continue
             } else if count < 0 && (errno == EAGAIN || errno == EWOULDBLOCK) {
+                if deadline != nil { continue }
                 bufferedLineBytes = bytes
                 throw TorControlError.readTimedOut
             } else {
@@ -715,6 +720,22 @@ final class TorControlConnection {
             }
         }
         throw TorControlError.replyTooLarge
+    }
+
+    private func waitForIO(_ events: Int16, deadline: UInt64) throws -> Bool {
+        while true {
+            let now = DispatchTime.now().uptimeNanoseconds
+            guard now < deadline else { return false }
+            let remaining = deadline - now
+            let milliseconds = Int32((remaining + 999_999) / 1_000_000)
+            var item = pollfd(fd: descriptor, events: events, revents: 0)
+            let result = Darwin.poll(&item, 1, milliseconds)
+            if result > 0 {
+                return DispatchTime.now().uptimeNanoseconds < deadline
+            }
+            if result == 0 { return false }
+            if errno != EINTR { throw TorControlError.socketUnavailable }
+        }
     }
 
     private static func value(named key: String, in lines: [String]) -> String? {
