@@ -29,6 +29,8 @@ Describe the issue.
 
 ## Additional information
 
+Report vulnerabilities through [private security reporting](https://github.com/8kgchymjf6-lgtm/coreguard/security/advisories/new).
+
 Review all diagnostic information before posting.
 
 Do not include personal information, authentication

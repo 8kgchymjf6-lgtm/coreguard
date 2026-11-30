@@ -1,1 +1,6 @@
 blank_issues_enabled: false
+
+contact_links:
+  - name: Report a security vulnerability privately
+    url: https://github.com/8kgchymjf6-lgtm/coreguard/security/advisories/new
+    about: Use this form for security issues. Keep sensitive details out of public issues.
