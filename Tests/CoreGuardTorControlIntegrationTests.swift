@@ -281,9 +281,52 @@ enum CoreGuardTorControlIntegrationTests {
         try checkPartialResponses(cookie: cookie, cookieURL: cookieURL)
         try checkEventBuffer(cookie: cookie, cookieURL: cookieURL)
         try checkAutomaticRecovery(cookie: cookie, cookieURL: cookieURL)
+        try checkCommandDeadline(cookie: cookie, cookieURL: cookieURL)
+        try checkStreamLimit(cookie: cookie, cookieURL: cookieURL)
 
         print("CoreGuard Tor restart checks passed.")
         print("CoreGuard Tor ControlPort integration checks passed.")
+    }
+
+    private static func checkCommandDeadline(cookie: Data, cookieURL: URL) throws {
+        let server = try FakeTorControlPort(cookie: cookie, cookieFilePath: cookieURL.path)
+        defer { server.stop() }
+        let connection = try TorControlConnection(host: "127.0.0.1", port: server.port)
+        precondition(connection.authenticate(cookieFilePath: cookieURL.path))
+        let start = DispatchTime.now().uptimeNanoseconds
+        do {
+            _ = try connection.getInfo("test-slow-reply")
+            preconditionFailure("Slow reply exceeded the command deadline")
+        } catch {
+            precondition(String(describing: error) == "readTimedOut")
+        }
+        let elapsed = DispatchTime.now().uptimeNanoseconds - start
+        precondition(elapsed >= 4_900_000_000 && elapsed < 7_000_000_000)
+    }
+
+    private static func checkStreamLimit(cookie: Data, cookieURL: URL) throws {
+        let server = try FakeTorControlPort(cookie: cookie, cookieFilePath: cookieURL.path)
+        server.enableStreamFlood()
+        let monitor = CoreGuardTorStreamEventMonitor(
+            settings: CoreGuardTorControlSettings(
+                host: "127.0.0.1", port: server.port, cookieFilePath: cookieURL.path))
+        defer {
+            monitor.stop()
+            server.stop()
+        }
+        monitor.start(for: "127.0.0.1:9050")
+        precondition(server.waitForSubscription(timeout: 5))
+        let deadline = Date().addingTimeInterval(10)
+        while Date() < deadline {
+            let sources = monitor.sourcesSnapshot()
+            precondition(sources.count <= 4_096)
+            if sources["4097"] != nil {
+                precondition(sources["1"] == nil)
+                return
+            }
+            Thread.sleep(forTimeInterval: 0.01)
+        }
+        preconditionFailure("Stream limit test did not receive the final event")
     }
 
     private static func checkAutomaticRecovery(
