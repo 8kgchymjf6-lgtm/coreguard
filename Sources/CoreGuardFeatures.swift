@@ -29,7 +29,15 @@ struct CoreGuardHistoryStore {
         } else {
             samples = []
         }
+        let previousCount = samples.count
         trim(olderThan: .now.addingTimeInterval(-Self.retention))
+        if samples.count != previousCount {
+            if samples.isEmpty {
+                defaults.removeObject(forKey: key)
+            } else if let data = try? JSONEncoder().encode(samples) {
+                defaults.set(data, forKey: key)
+            }
+        }
     }
 
     @discardableResult
