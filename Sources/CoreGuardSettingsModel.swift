@@ -205,6 +205,7 @@ final class CoreGuardSettingsModel: ObservableObject {
         for kind in Resource.allCases {
             UserDefaults.standard.removeObject(forKey: kind.key(selectedProfileID))
         }
+        CoreGuardNodeProfileStore.clearHistory(for: selectedProfileID)
         profiles.remove(at: index)
         selectProfile(profiles[min(index, profiles.count - 1)].id)
     }

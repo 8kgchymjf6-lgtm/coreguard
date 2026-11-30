@@ -18,6 +18,7 @@ final class FakeTorControlPort: @unchecked Sendable {
     private var rejectedInfoCommand: String?
     private var partialInfoCommand: String?
     private var recoveryTestEnabled = false
+    private var streamFloodEnabled = false
     private var subscriptionCount = 0
     private let disconnectSubscription = DispatchSemaphore(value: 0)
     private let subscribed = DispatchSemaphore(value: 0)
@@ -87,6 +88,18 @@ final class FakeTorControlPort: @unchecked Sendable {
         DispatchQueue.global(qos: .utility).async { [weak self] in
             self?.acceptConnections()
         }
+    }
+
+    func enableStreamFlood() {
+        stateLock.lock()
+        defer { stateLock.unlock() }
+        streamFloodEnabled = true
+    }
+
+    private func shouldFloodStreams() -> Bool {
+        stateLock.lock()
+        defer { stateLock.unlock() }
+        return streamFloodEnabled
     }
 
     func enableRecoveryTest() {
@@ -254,6 +267,12 @@ final class FakeTorControlPort: @unchecked Sendable {
                         to: client
                     )
                 else { return }
+            case "GETINFO test-slow-reply":
+                for _ in 0..<12 {
+                    guard send("250-test=value\r\n", to: client) else { return }
+                    Thread.sleep(forTimeInterval: 0.6)
+                }
+                guard send("250 OK\r\n", to: client) else { return }
             case "SETEVENTS STREAM":
                 if let number = subscriptionNumber() {
                     guard send("250 OK\r\n", to: client)
@@ -287,6 +306,15 @@ final class FakeTorControlPort: @unchecked Sendable {
 
                 guard send("250 OK\r\n", to: client) else { return }
                 subscribed.signal()
+                if shouldFloodStreams() {
+                    for id in 1...4_097 {
+                        let event =
+                            "650 STREAM \(id) NEW 0 peer.onion:8333 "
+                            + "SOURCE_ADDR=127.0.0.1:41000\r\n"
+                        guard send(event, to: client) else { return }
+                    }
+                    continue
+                }
                 guard
                     send(
                         "650 STREAM 41 NEW 0 peer.onion:8333 SOURCE_ADDR=127.0.0.1:41000\r\n",
