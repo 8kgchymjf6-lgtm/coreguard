@@ -229,9 +229,3 @@
 "Sync unverified" = "Synkronisering obekräftad";
 "Tor bootstrap" = "Tor-uppstart";
 "Tor circuit" = "Tor-krets";
-
-"Demo mode" = "Demoläge";
-"Try demo" = "Prova demon";
-"Exit demo" = "Avsluta demon";
-"Example status" = "Exempelstatus";
-"Example data. The demo does not connect to a node." = "Exempeldata. Demon ansluter inte till någon nod.";

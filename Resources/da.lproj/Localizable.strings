@@ -231,9 +231,3 @@
 "Sync unverified" = "Synkronisering ubekræftet";
 "Tor bootstrap" = "Tor-bootstrap";
 "Tor circuit" = "Tor-kredsløb";
-
-"Demo mode" = "Demotilstand";
-"Try demo" = "Prøv demo";
-"Exit demo" = "Afslut demo";
-"Example status" = "Eksempelstatus";
-"Example data. The demo does not connect to a node." = "Eksempeldata. Demoen opretter ingen forbindelse til en node.";
