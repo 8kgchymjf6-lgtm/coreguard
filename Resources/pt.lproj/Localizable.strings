@@ -229,9 +229,3 @@
 "Sync unverified" = "Sincronização não confirmada";
 "Tor bootstrap" = "Inicialização do Tor";
 "Tor circuit" = "Circuito Tor";
-
-"Demo mode" = "Modo de demonstração";
-"Try demo" = "Experimentar a demonstração";
-"Exit demo" = "Sair da demonstração";
-"Example status" = "Estado de exemplo";
-"Example data. The demo does not connect to a node." = "Dados de exemplo. A demonstração não se liga a um nó.";

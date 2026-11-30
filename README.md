@@ -33,10 +33,6 @@ Download the arm64 ZIP, verify its SHA-256 checksum against SHA256SUMS.txt, extr
 
 [Official website](https://8kgchymjf6-lgtm.github.io/coreguard-website/) · [Community support](https://github.com/8kgchymjf6-lgtm/coreguard/issues)
 
-## Try the demo
-
-In builds from this source, open CoreGuard from the macOS menu bar and choose **Try demo** on the welcome screen or in the gear menu. Switch between **Synced** and **Syncing** to explore example block heights, synchronization progress and peer counts. **Exit demo** returns to the dashboard without changing the active node profile. The demo uses built-in example data and does not need Bitcoin Core.
-
 ## Connect to a node
 
 1. Start the Bitcoin Core node you want to monitor on this Mac. If you use Bitcoin Core's graphical app, enable RPC with `server=1` in `bitcoin.conf` and restart Bitcoin Core.
