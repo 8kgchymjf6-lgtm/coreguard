@@ -67,6 +67,8 @@ struct CoreGuardDashboard: View {
     @ObservedObject var node: NodeMonitor
     @ObservedObject var settings: CoreGuardSettingsModel
     @State private var showActions = false
+    @State private var showDemo = false
+    @State private var demoSynced = true
     let onRefresh: () -> Void
     let onConnect: () -> Void
     let onSettings: () -> Void
@@ -88,7 +90,13 @@ struct CoreGuardDashboard: View {
                 Divider()
             }
 
-            if node.connected {
+            if showDemo {
+                ScrollView {
+                    demoOverview
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 12)
+                }
+            } else if node.connected {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 10) {
                         if !node.operationalWarnings.isEmpty { warningOverview }
@@ -150,7 +158,17 @@ struct CoreGuardDashboard: View {
                 }
             }
 
-            if settings.hasDataDirectoryAccess {
+            if showDemo {
+                Divider()
+                Button("Exit demo", systemImage: "arrow.left") {
+                    showActions = false
+                    showDemo = false
+                }
+                .buttonStyle(.bordered)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 9)
+            } else if settings.hasDataDirectoryAccess {
                 Divider()
                 footer
                     .padding(.horizontal, 16)
@@ -163,7 +181,7 @@ struct CoreGuardDashboard: View {
 
     private var actionPanel: some View {
         VStack(alignment: .leading, spacing: 10) {
-            if settings.profiles.count > 1 && !settings.hasEdits {
+            if !showDemo && settings.profiles.count > 1 && !settings.hasEdits {
                 Text("Node profile")
                     .font(.caption)
                     .foregroundStyle(.secondary)
@@ -204,6 +222,10 @@ struct CoreGuardDashboard: View {
                 onAbout()
             }
 
+            if !showDemo {
+                Button("Try demo", systemImage: "play.circle", action: startDemo)
+            }
+
             Divider()
 
             Button("Quit CoreGuard", systemImage: "power") {
@@ -224,7 +246,11 @@ struct CoreGuardDashboard: View {
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text("CoreGuard").font(.headline)
-                if settings.hasDataDirectoryAccess {
+                if showDemo {
+                    Label("Demo mode", systemImage: "play.circle")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                } else if settings.hasDataDirectoryAccess {
                     Text(settings.activeProfile.name)
                         .font(.caption)
                         .foregroundStyle(.secondary)
@@ -291,6 +317,8 @@ struct CoreGuardDashboard: View {
                 Button("Choose data folder…", systemImage: "folder", action: onConnect)
                     .buttonStyle(.borderedProminent)
                     .keyboardShortcut(.defaultAction)
+                Button("Try demo", systemImage: "play.circle", action: startDemo)
+                    .buttonStyle(.bordered)
                 Label(
                     "CoreGuard checks the connection with read-only access.",
                     systemImage: "lock"
@@ -304,6 +332,44 @@ struct CoreGuardDashboard: View {
                     .font(.caption)
                     .foregroundStyle(.red)
             }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private func startDemo() {
+        showActions = false
+        demoSynced = true
+        showDemo = true
+    }
+
+    private var demoOverview: some View {
+        let height = demoSynced ? 900_000 : 897_920
+        let progress = demoSynced ? 1.0 : 0.98
+
+        return VStack(alignment: .leading, spacing: 12) {
+            Text("Example data. The demo does not connect to a node.")
+                .font(.callout)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+
+            Picker("Example status", selection: $demoSynced) {
+                Text("Synced").tag(true)
+                Text("Syncing").tag(false)
+            }
+            .pickerStyle(.segmented)
+
+            DashboardMetric(
+                title: "Current block", value: height.formatted(), symbol: "square.stack.3d.up")
+
+            ProgressView(value: progress) {
+                Text("Blockchain synchronization")
+            } currentValueLabel: {
+                Text(progress.formatted(.percent))
+            }
+
+            DashboardMetric(
+                title: "Peer connections", value: (demoSynced ? 8 : 4).formatted(),
+                symbol: "point.3.connected.trianglepath.dotted", tint: .secondary)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }

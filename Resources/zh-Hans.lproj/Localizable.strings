@@ -229,3 +229,9 @@
 "Sync unverified" = "同步未确认";
 "Tor bootstrap" = "Tor 初始化";
 "Tor circuit" = "Tor 电路";
+
+"Demo mode" = "演示模式";
+"Try demo" = "试用演示";
+"Exit demo" = "退出演示";
+"Example status" = "示例状态";
+"Example data. The demo does not connect to a node." = "示例数据。演示模式不会连接节点。";
