@@ -108,6 +108,30 @@ enum CoreGuardSettingsIntegrationTests {
         print("CoreGuard stored settings normalization checks passed.")
     }
 
+    private static func checkExpiredHistoryCleanup() throws {
+        let suiteName = "CoreGuardRetentionTests.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suiteName)!
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+        let profileID = UUID()
+        let key = CoreGuardHistoryStore.defaultsKey + "." + profileID.uuidString
+        let expired = CoreGuardHistorySample(
+            date: .now.addingTimeInterval(-CoreGuardHistoryStore.retention - 60),
+            height: 1, syncProgress: 1, peers: nil, torPeers: nil,
+            bytesReceived: nil, bytesSent: nil)
+        let current = CoreGuardHistorySample(
+            date: .now, height: 2, syncProgress: 1, peers: nil, torPeers: nil,
+            bytesReceived: nil, bytesSent: nil)
+        defaults.set(try JSONEncoder().encode([expired, current]), forKey: key)
+        let store = CoreGuardHistoryStore(profileID: profileID, defaults: defaults)
+        precondition(store.samples == [current])
+        let persisted = try JSONDecoder().decode(
+            [CoreGuardHistorySample].self, from: defaults.data(forKey: key)!)
+        precondition(persisted == [current])
+        defaults.set(try JSONEncoder().encode([expired]), forKey: key)
+        precondition(CoreGuardHistoryStore(profileID: profileID, defaults: defaults).samples.isEmpty)
+        precondition(defaults.object(forKey: key) == nil)
+    }
+
     private static func checkCorruptedSettings() {
         let suiteName = "CoreGuardCorruptionTests.\(UUID().uuidString)"
         guard let defaults = UserDefaults(suiteName: suiteName) else {
@@ -365,6 +389,7 @@ enum CoreGuardSettingsIntegrationTests {
         checkCorruptedSettings()
         try checkStoredSettingsNormalization()
         checkHistoryPersistence()
+        try checkExpiredHistoryCleanup()
         checkMenuBarDisplay()
         checkNodeProfilePersistence()
         let suiteName = "CoreGuardProfileSwitchTests.\(UUID().uuidString)"
