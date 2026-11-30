@@ -230,3 +230,9 @@
 "Sync unverified" = "Synchronisierung unbestätigt";
 "Tor bootstrap" = "Tor-Bootstrap";
 "Tor circuit" = "Tor-Schaltkreis";
+
+"Demo mode" = "Demomodus";
+"Try demo" = "Demo ausprobieren";
+"Exit demo" = "Demo beenden";
+"Example status" = "Beispielstatus";
+"Example data. The demo does not connect to a node." = "Beispieldaten. Die Demo stellt keine Verbindung zu einem Knoten her.";

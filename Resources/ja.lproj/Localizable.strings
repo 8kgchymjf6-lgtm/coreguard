@@ -229,3 +229,9 @@
 "Sync unverified" = "同期未確認";
 "Tor bootstrap" = "Tor 初期化";
 "Tor circuit" = "Tor 回線";
+
+"Demo mode" = "デモモード";
+"Try demo" = "デモを試す";
+"Exit demo" = "デモを終了";
+"Example status" = "サンプルの状態";
+"Example data. The demo does not connect to a node." = "サンプルデータです。デモではノードに接続しません。";

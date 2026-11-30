@@ -229,3 +229,9 @@
 "Sync unverified" = "Synchronisatie onbevestigd";
 "Tor bootstrap" = "Tor-initialisatie";
 "Tor circuit" = "Tor-circuit";
+
+"Demo mode" = "Demomodus";
+"Try demo" = "Demo proberen";
+"Exit demo" = "Demo afsluiten";
+"Example status" = "Voorbeeldstatus";
+"Example data. The demo does not connect to a node." = "Voorbeeldgegevens. De demo maakt geen verbinding met een node.";
