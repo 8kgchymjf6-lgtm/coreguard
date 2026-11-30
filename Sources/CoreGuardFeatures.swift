@@ -220,7 +220,8 @@ enum CoreGuardNodeProfileStore {
     }
 
     static func clearHistory(for profileID: UUID, defaults: UserDefaults = .standard) {
-        defaults.removeObject(forKey: "\(CoreGuardHistoryStore.defaultsKey).\(profileID.uuidString)")
+        defaults.removeObject(
+            forKey: "\(CoreGuardHistoryStore.defaultsKey).\(profileID.uuidString)")
         defaults.removeObject(
             forKey: "\(CoreGuardNotificationHistoryStore.legacyKey).\(profileID.uuidString)")
     }
