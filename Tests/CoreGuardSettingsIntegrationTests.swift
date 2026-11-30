@@ -128,7 +128,8 @@ enum CoreGuardSettingsIntegrationTests {
             [CoreGuardHistorySample].self, from: defaults.data(forKey: key)!)
         precondition(persisted == [current])
         defaults.set(try JSONEncoder().encode([expired]), forKey: key)
-        precondition(CoreGuardHistoryStore(profileID: profileID, defaults: defaults).samples.isEmpty)
+        let emptyStore = CoreGuardHistoryStore(profileID: profileID, defaults: defaults)
+        precondition(emptyStore.samples.isEmpty)
         precondition(defaults.object(forKey: key) == nil)
     }
 
