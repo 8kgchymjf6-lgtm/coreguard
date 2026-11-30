@@ -108,6 +108,29 @@ enum CoreGuardSettingsIntegrationTests {
         print("CoreGuard stored settings normalization checks passed.")
     }
 
+    private static func checkDeletedProfileHistoryCleanup() {
+        let suiteName = "CoreGuardDeletionTests.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suiteName)!
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+        let removed = UUID()
+        let retained = UUID()
+        let prefixes = [
+            CoreGuardHistoryStore.defaultsKey,
+            CoreGuardNotificationHistoryStore.legacyKey,
+        ]
+        for prefix in prefixes {
+            defaults.set(Data([1]), forKey: "\(prefix).\(removed.uuidString)")
+            defaults.set(Data([2]), forKey: "\(prefix).\(retained.uuidString)")
+            defaults.set(Data([3]), forKey: prefix)
+        }
+        CoreGuardNodeProfileStore.clearHistory(for: removed, defaults: defaults)
+        for prefix in prefixes {
+            precondition(defaults.object(forKey: "\(prefix).\(removed.uuidString)") == nil)
+            precondition(defaults.data(forKey: "\(prefix).\(retained.uuidString)") == Data([2]))
+            precondition(defaults.data(forKey: prefix) == Data([3]))
+        }
+    }
+
     private static func checkExpiredHistoryCleanup() throws {
         let suiteName = "CoreGuardRetentionTests.\(UUID().uuidString)"
         let defaults = UserDefaults(suiteName: suiteName)!
@@ -391,6 +414,7 @@ enum CoreGuardSettingsIntegrationTests {
         try checkStoredSettingsNormalization()
         checkHistoryPersistence()
         try checkExpiredHistoryCleanup()
+        checkDeletedProfileHistoryCleanup()
         checkMenuBarDisplay()
         checkNodeProfilePersistence()
         let suiteName = "CoreGuardProfileSwitchTests.\(UUID().uuidString)"
