@@ -324,6 +324,7 @@ final class CoreGuardTorStreamEventMonitor: CoreGuardTorStreamEventMonitoring, @
     private var generation: UInt64 = 0
     private var isSubscribed = false
     private var sourceAddressesByStreamID: [String: String] = [:]
+    private static let maximumTrackedStreams = 4_096
 
     init(settings: CoreGuardTorControlSettings) {
         self.settings = settings
@@ -429,6 +430,11 @@ final class CoreGuardTorStreamEventMonitor: CoreGuardTorStreamEventMonitoring, @
         if event.status == "CLOSED" || event.status == "FAILED" {
             sourceAddressesByStreamID.removeValue(forKey: event.id)
         } else if let sourceAddress = event.sourceAddress {
+            if sourceAddressesByStreamID[event.id] == nil,
+                sourceAddressesByStreamID.count >= Self.maximumTrackedStreams
+            {
+                sourceAddressesByStreamID.removeAll(keepingCapacity: true)
+            }
             sourceAddressesByStreamID[event.id] = sourceAddress
         }
     }
@@ -610,12 +616,16 @@ final class TorControlConnection {
         guard !command.contains("\r"), !command.contains("\n") else {
             throw TorControlError.invalidCommand
         }
+        let deadline = DispatchTime.now().uptimeNanoseconds + 5_000_000_000
         var bytes = Array(command.utf8)
         bytes.append(contentsOf: [0x0D, 0x0A])
         try bytes.withUnsafeBytes { buffer in
             guard let baseAddress = buffer.baseAddress else { throw TorControlError.writeFailed }
             var sent = 0
             while sent < buffer.count {
+                guard DispatchTime.now().uptimeNanoseconds < deadline else {
+                    throw TorControlError.writeFailed
+                }
                 let count = Darwin.send(
                     descriptor,
                     baseAddress.advanced(by: sent),
@@ -629,15 +639,15 @@ final class TorControlConnection {
                 }
             }
         }
-        return try readReply()
+        return try readReply(deadline: deadline)
     }
 
-    private func readReply() throws -> TorControlReply {
+    private func readReply(deadline: UInt64) throws -> TorControlReply {
         var lines: [String] = []
         var dataLines: [String] = []
         var totalBytes = 0
         while true {
-            let line = try readLine()
+            let line = try readLine(deadline: deadline)
             if line.hasPrefix("650 ") {
                 let eventBytes = line.utf8.count
 
@@ -661,7 +671,7 @@ final class TorControlConnection {
             let separator = line[line.index(line.startIndex, offsetBy: 3)]
             if separator == "+" {
                 while true {
-                    let dataLine = try readLine()
+                    let dataLine = try readLine(deadline: deadline)
                     totalBytes += dataLine.utf8.count
                     guard totalBytes <= Self.maximumReplyBytes else {
                         throw TorControlError.replyTooLarge
@@ -680,9 +690,12 @@ final class TorControlConnection {
         }
     }
 
-    private func readLine() throws -> String {
+    private func readLine(deadline: UInt64? = nil) throws -> String {
         var bytes = bufferedLineBytes
         while bytes.count < Self.maximumLineBytes {
+            if let deadline, DispatchTime.now().uptimeNanoseconds >= deadline {
+                throw TorControlError.readTimedOut
+            }
             var byte: UInt8 = 0
             let count = Darwin.recv(descriptor, &byte, 1, 0)
             if count == 1 {
