@@ -634,7 +634,8 @@ final class TorControlConnection {
                 )
                 if count > 0 {
                     sent += count
-                } else if count == 0 || (errno != EINTR && errno != EAGAIN && errno != EWOULDBLOCK) {
+                } else if count == 0 || (errno != EINTR && errno != EAGAIN && errno != EWOULDBLOCK)
+                {
                     throw TorControlError.writeFailed
                 }
             }
