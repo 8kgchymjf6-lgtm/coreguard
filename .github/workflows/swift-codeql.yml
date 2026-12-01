@@ -1,0 +1,64 @@
+name: Swift CodeQL
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Sources/**'
+      - '.github/workflows/swift-codeql.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'Sources/**'
+      - '.github/workflows/swift-codeql.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  swift-analysis:
+    # CodeQL 2.27 cannot trace Swift builds with macOS 27 or Xcode 27.
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Toolchain versions
+        env:
+          DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+        run: |
+          xcodebuild -version
+          swift --version
+          sw_vers -productVersion
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4
+        with:
+          languages: swift
+          build-mode: manual
+      - name: Generate Swift intermediate representation
+        env:
+          DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+        run: |
+          xcrun swiftc -swift-version 6 -parse-as-library -target arm64-apple-macos14.0 \
+            -Onone -whole-module-optimization -emit-sil \
+            -module-cache-path "$RUNNER_TEMP/SwiftModuleCache" \
+            Sources/*.swift -o "$RUNNER_TEMP/CoreGuard.sil"
+          test -s "$RUNNER_TEMP/CoreGuard.sil"
+      - name: Analyze Swift
+        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4
+        with:
+          output: ${{ runner.temp }}/swift-codeql-results
+          # The repository retains GitHub-managed CodeQL for Actions.
+          upload: never
+          upload-database: false
+      - name: Verify Swift analysis results
+        run: |
+          jq -er '
+            if .version == "2.1.0" and (.runs | length) > 0
+              and all(.runs[]; .tool.driver.name == "CodeQL" and ((.results // []) | type) == "array")
+            then "Swift CodeQL findings: \([.runs[].results[]?] | length)"
+            else error("Expected a CodeQL SARIF 2.1.0 report")
+            end
+          ' "$RUNNER_TEMP/swift-codeql-results/swift.sarif"
