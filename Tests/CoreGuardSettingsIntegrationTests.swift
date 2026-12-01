@@ -637,6 +637,18 @@ enum CoreGuardSettingsIntegrationTests {
                 "Invalid Core response"
             ),
             (
+                #"{"blocks":true,"verificationprogress":1.0,"chain":"main"}"#,
+                "Invalid Core response"
+            ),
+            (
+                #"{"blocks":303,"verificationprogress":true,"chain":"main"}"#,
+                "Invalid Core response"
+            ),
+            (
+                #"{"blocks":303,"verificationprogress":1.0}"#,
+                "Invalid Core response"
+            ),
+            (
                 #"{"blocks":303,"verificationprogress":1.0,"chain":"regtest"}"#,
                 "Bitcoin Core is using a different network"
             ),

@@ -1,3 +1,4 @@
+import CoreFoundation
 import Foundation
 
 struct CoreGuardSnapshot: Sendable {
@@ -68,18 +69,7 @@ struct CoreGuardDataCollector: Sendable {
         async let mempoolResponse = rpc.call(.mempool, credentials: credentials)
         async let peerResponse = rpc.call(.peers, credentials: credentials)
         async let totalsResponse = rpc.call(.totals, credentials: credentials)
-        let network = jsonDictionary(from: try? await networkResponse.get())
-        let networkEntries = network?["networks"] as? [[String: Any]] ?? []
-        let onion = networkEntries.first {
-            ($0["name"] as? String)?.lowercased() == "onion"
-        }
-        let onionProxy = onion?["proxy"] as? String
-        if !Task.isCancelled { torStreamEventMonitor.start(for: onionProxy) }
-        let socksProxyReady = CoreGuardProxyProbe.socks5NoAuthenticationAvailable(for: onionProxy)
-        let (chainData, mempoolData, peerData, totalsData) = await (
-            chainResponse, mempoolResponse, peerResponse, totalsResponse
-        )
-
+        let chainData = await chainResponse
         guard !Task.isCancelled else {
             return disconnectedSnapshot(issue: "RPC unavailable")
         }
@@ -102,13 +92,32 @@ struct CoreGuardDataCollector: Sendable {
                 issue: "Invalid Core response", inspectTor: forceTorCheck)
         }
 
-        if let expectedNetwork, let nodeChain = chain["chain"] as? String,
-            !expectedNetwork.matches(chain: nodeChain)
-        {
-            torStreamEventMonitor.start(for: nil)
-            return disconnectedSnapshot(
-                issue: "Bitcoin Core is using a different network", inspectTor: forceTorCheck)
+        let nodeChain = chain["chain"] as? String
+        if let expectedNetwork {
+            guard let nodeChain, !nodeChain.isEmpty else {
+                torStreamEventMonitor.start(for: nil)
+                return disconnectedSnapshot(
+                    issue: "Invalid Core response", inspectTor: forceTorCheck)
+            }
+            guard expectedNetwork.matches(chain: nodeChain) else {
+                torStreamEventMonitor.start(for: nil)
+                return disconnectedSnapshot(
+                    issue: "Bitcoin Core is using a different network", inspectTor: forceTorCheck)
+            }
         }
+
+        let network = jsonDictionary(from: try? await networkResponse.get())
+        guard !Task.isCancelled else { return disconnectedSnapshot(issue: "RPC unavailable") }
+        let networkEntries = network?["networks"] as? [[String: Any]] ?? []
+        let onion = networkEntries.first {
+            ($0["name"] as? String)?.lowercased() == "onion"
+        }
+        let onionProxy = onion?["proxy"] as? String
+        torStreamEventMonitor.start(for: onionProxy)
+        let socksProxyReady = CoreGuardProxyProbe.socks5NoAuthenticationAvailable(for: onionProxy)
+        let (mempoolData, peerData, totalsData) = await (
+            mempoolResponse, peerResponse, totalsResponse
+        )
 
         let coreVersion = (network?["subversion"] as? String)?
             .trimmingCharacters(in: CharacterSet(charactersIn: "/"))
@@ -144,20 +153,20 @@ struct CoreGuardDataCollector: Sendable {
             warnings: warnings,
             blockHeight: blockHeight,
             headers: nonnegativeInteger(chain["headers"]),
-            initialBlockDownload: chain["initialblockdownload"] as? Bool,
+            initialBlockDownload: jsonBoolean(chain["initialblockdownload"]),
             syncProgress: syncProgress,
             lastBlockTime: epochDate(chain["time"]),
             peers: nonnegativeInteger(network?["connections"]),
             inboundPeers: nonnegativeInteger(network?["connections_in"]),
             outboundPeers: nonnegativeInteger(network?["connections_out"]),
-            networkActive: network?["networkactive"] as? Bool,
-            chain: chain["chain"] as? String,
+            networkActive: jsonBoolean(network?["networkactive"]),
+            chain: nodeChain,
             coreVersion: coreVersion,
-            pruned: chain["pruned"] as? Bool,
+            pruned: jsonBoolean(chain["pruned"]),
             pruneHeight: nonnegativeInteger(chain["pruneheight"]),
             pruneTargetSizeBytes: nonnegativeInteger(chain["prune_target_size"]),
             chainSizeOnDiskBytes: nonnegativeInteger(chain["size_on_disk"]),
-            onionReachable: onion?["reachable"] as? Bool,
+            onionReachable: jsonBoolean(onion?["reachable"]),
             onionProxy: onionProxy,
             socksProxyReady: socksProxyReady,
             torControlStatus: torInspection.status,
@@ -230,13 +239,26 @@ struct CoreGuardDataCollector: Sendable {
         return object as? [[String: Any]]
     }
 
+    // Foundation bridges JSON booleans and numeric 0/1 to each other's Swift types.
+    private func jsonBoolean(_ value: Any?) -> Bool? {
+        guard let number = value as? NSNumber, CFGetTypeID(number) == CFBooleanGetTypeID()
+        else { return nil }
+        return number.boolValue
+    }
+
+    private func jsonNumber(_ value: Any?) -> NSNumber? {
+        guard let number = value as? NSNumber, CFGetTypeID(number) != CFBooleanGetTypeID()
+        else { return nil }
+        return number
+    }
+
     private func nonnegativeInteger(_ value: Any?) -> Int? {
-        guard let value = value as? Int, value >= 0 else { return nil }
+        guard let value = jsonNumber(value) as? Int, value >= 0 else { return nil }
         return value
     }
 
     private func synchronizationProgress(_ value: Any?) -> Double? {
-        guard let progress = value as? Double,
+        guard let progress = jsonNumber(value)?.doubleValue,
             progress.isFinite,
             (0...1).contains(progress)
         else { return nil }
@@ -256,7 +278,7 @@ struct CoreGuardDataCollector: Sendable {
     }
 
     private func mempoolSizeInMegabytes(_ value: Any?) -> Double? {
-        guard let bytes = value as? Double,
+        guard let bytes = jsonNumber(value)?.doubleValue,
             bytes.isFinite,
             bytes >= 0
         else { return nil }
@@ -264,7 +286,8 @@ struct CoreGuardDataCollector: Sendable {
     }
 
     private func epochDate(_ value: Any?) -> Date? {
-        guard let timestamp = value as? Double, timestamp.isFinite, timestamp > 0 else {
+        guard let timestamp = jsonNumber(value)?.doubleValue, timestamp.isFinite, timestamp > 0
+        else {
             return nil
         }
         return Date(timeIntervalSince1970: timestamp)
