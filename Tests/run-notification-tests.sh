@@ -14,7 +14,7 @@ trap '/bin/rm -rf "$BUILD_DIR"' EXIT
     "$PROJECT_DIR/Sources/CoreGuardConfiguration.swift" \
     "$PROJECT_DIR/Sources/CoreGuardAlerts.swift" \
     "$PROJECT_DIR/Sources/CoreGuardNotificationSender.swift" \
-    "$PROJECT_DIR/Tests/CoreGuardNotificationTests.swift" \
+    "$PROJECT_DIR/Tests/Unit/CoreGuardNotificationTests.swift" \
     -o "$BUILD_DIR/CoreGuardNotificationTests"
 
 "$BUILD_DIR/CoreGuardNotificationTests"

@@ -28,7 +28,7 @@ jobs:
           swift --version
           swift format --version
       - name: Check Swift formatting
-        run: swift format lint --strict Sources/*.swift Tests/*.swift
+        run: swift format lint --strict Sources/*.swift Tests/*/*.swift
       - name: Check shell scripts
         run: for file in Tests/*.sh scripts/*.sh; do bash -n "$file"; done
       - name: Run tests

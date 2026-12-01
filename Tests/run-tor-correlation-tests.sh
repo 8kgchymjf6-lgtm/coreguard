@@ -11,7 +11,7 @@ trap '/bin/rm -rf "$BUILD_DIR"' EXIT
     -module-cache-path "$BUILD_DIR/ModuleCache" \
     "$PROJECT_DIR/Sources/CoreGuardTorPeerInspector.swift" \
     "$PROJECT_DIR/Sources/CoreGuardPeerSummary.swift" \
-    "$PROJECT_DIR/Tests/CoreGuardTorCorrelationTests.swift" \
+    "$PROJECT_DIR/Tests/Unit/CoreGuardTorCorrelationTests.swift" \
     -o "$BUILD_DIR/CoreGuardTorCorrelationTests"
 
 "$BUILD_DIR/CoreGuardTorCorrelationTests"

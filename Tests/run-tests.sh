@@ -16,8 +16,8 @@ trap '/bin/rm -rf "$BUILD_DIR"' EXIT
     "$PROJECT_DIR/Sources/CoreGuardPeerSummary.swift" \
     "$PROJECT_DIR/Sources/CoreGuardDashboardPlacement.swift" \
     "$PROJECT_DIR/Sources/CoreGuardDataCollector.swift" \
-    "$PROJECT_DIR/Tests/MockBitcoinCoreRPC.swift" \
-    "$PROJECT_DIR/Tests/CoreGuardProxyProbeTests.swift" \
+    "$PROJECT_DIR/Tests/Support/MockBitcoinCoreRPC.swift" \
+    "$PROJECT_DIR/Tests/Unit/CoreGuardProxyProbeTests.swift" \
     -o "$BUILD_DIR/CoreGuardProxyProbeTests"
 
 "$BUILD_DIR/CoreGuardProxyProbeTests" "$@"
