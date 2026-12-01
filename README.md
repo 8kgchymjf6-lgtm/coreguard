@@ -41,6 +41,8 @@ Download the arm64 ZIP, verify its SHA-256 checksum against SHA256SUMS.txt, extr
 
 CoreGuard requests read-only access to the selected folder and saves a security-scoped bookmark so it can reopen the folder after restart. It uses Bitcoin Core's standard RPC cookie and makes read-only JSON-RPC calls to the loopback interface. Configurations that replace cookie authentication or move the cookie out of its standard location require a compatible local Bitcoin Core configuration.
 
+The current development source requires a valid block height, synchronization progress and matching network from Bitcoin Core before reporting the node as connected. **Test Tor setup** can still check the configured ControlPort when Bitcoin status is unavailable.
+
 Use **Settings → Node → Tor integration** to select a ControlPort cookie file or its containing folder and test Tor. Selecting the containing folder is recommended because it preserves access when Tor replaces its cookie. The **General** and **Notifications** tabs contain menu bar, login, and notification preferences.
 
 ## Build and test
