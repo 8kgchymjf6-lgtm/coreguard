@@ -23,9 +23,9 @@ trap '/bin/rm -rf "$BUILD_DIR"' EXIT
     "$PROJECT_DIR/Sources/CoreGuardAlerts.swift" \
     "$PROJECT_DIR/Sources/CoreGuardNotificationSender.swift" \
     "$PROJECT_DIR/Sources/NodeMonitor.swift" \
-    "$PROJECT_DIR/Tests/MockBitcoinCoreRPC.swift" \
-    "$PROJECT_DIR/Tests/FakeTorControlPort.swift" \
-    "$PROJECT_DIR/Tests/CoreGuardSettingsIntegrationTests.swift" \
+    "$PROJECT_DIR/Tests/Support/MockBitcoinCoreRPC.swift" \
+    "$PROJECT_DIR/Tests/Support/FakeTorControlPort.swift" \
+    "$PROJECT_DIR/Tests/Integration/CoreGuardSettingsIntegrationTests.swift" \
     -o "$BUILD_DIR/CoreGuardSettingsIntegrationTests"
 
 "$BUILD_DIR/CoreGuardSettingsIntegrationTests"

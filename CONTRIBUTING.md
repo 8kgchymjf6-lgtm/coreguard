@@ -25,7 +25,7 @@ Contributions are welcome.
 
 ## Local validation
 
-Run `./Scripts/build.sh`, `./Tests/run-tests.sh` and `./Tests/run-localization-tests.sh` before submitting changes. Live Tor integration is optional and requires a compatible local environment.
+Run `./scripts/build.sh`, `./Tests/run-tests.sh` and `./Tests/run-localization-tests.sh` before submitting changes. Live Tor integration is optional and requires a compatible local environment.
 
 ## Pull requests
 

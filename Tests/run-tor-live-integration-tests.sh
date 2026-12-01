@@ -20,7 +20,7 @@ trap '/bin/rm -rf "$BUILD_DIR"' EXIT
     -parse-as-library \
     -module-cache-path "$BUILD_DIR/ModuleCache" \
     "$PROJECT_DIR/Sources/CoreGuardTorPeerInspector.swift" \
-    "$PROJECT_DIR/Tests/CoreGuardTorLiveIntegrationTests.swift" \
+    "$PROJECT_DIR/Tests/Integration/CoreGuardTorLiveIntegrationTests.swift" \
     -o "$BUILD_DIR/CoreGuardTorLiveIntegrationTests"
 
 COREGUARD_TOR_BINARY="$TOR_BINARY" "$BUILD_DIR/CoreGuardTorLiveIntegrationTests"
