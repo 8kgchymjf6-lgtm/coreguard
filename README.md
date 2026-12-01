@@ -45,6 +45,8 @@ Use **Settings → Node → Tor integration** to select a ControlPort cookie fil
 
 ## Build and test
 
+The `main` branch contains ongoing development and may include improvements not yet available in the published release. Building from source does not install or replace the running app unless explicitly requested.
+
 ```sh
 ./scripts/build.sh
 ./Tests/run-tests.sh
@@ -60,7 +62,7 @@ When the locally known blockchain is synchronized but no peers are connected, th
 
 The blockchain panel shows the difference between the validated block height and the known header height, the latest block time, and a stalled-sync warning if block progress does not move for the configured period. Notification settings include connection loss, Core warnings, and stalled sync. Connection-loss banners are eligible after one minute of continuous observed downtime. Peer and Onion alerts are optional. Daily quiet hours silence banners, and the local alert history retains the latest 50 events per node profile, including inactive networking and low Tor peer share. Alerts saved before profile-specific history appear separately under Earlier alerts without a node profile.
 
-CoreGuard samples peer counts, confirmed Tor peers, sync progress, and node traffic once per minute. The dashboard graphs the number of confirmed Tor peers even while other peers are awaiting verification. If live Tor data is unavailable, the sample has no confirmed peer count. Samples are stored in the local preferences database, separated by node profile, and retained for up to seven days. Users can clear the history from the dashboard. The dashboard provides a copyable diagnostic summary that omits file paths, peer addresses, and Tor cookie contents.
+CoreGuard samples peer counts, confirmed Tor peers, sync progress, and node traffic once per minute. The dashboard graphs the number of confirmed Tor peers even while other peers are awaiting verification. If live Tor data is unavailable, the sample has no confirmed peer count. Samples are stored in the local preferences database, separated by node profile, and retained for up to seven days. Users can clear the history from the dashboard. In the current development source, expired samples are also removed from persistent storage on load, and deleting a node profile removes its measurement and alert history. The dashboard provides a copyable diagnostic summary that omits file paths, peer addresses, and Tor cookie contents.
 
 Node profiles store separate Bitcoin data folders, network and RPC port settings, plus optional Tor settings. The menu bar can show the status icon alone or with block height, synchronization percentage, total peers, or confirmed Tor peers. Profiles are checked one at a time.
 
@@ -74,7 +76,7 @@ The dashboard shows inbound and outbound peer totals separately. The Tor proxy c
 
 The dashboard and manual Tor diagnostics report bootstrap progress and circuit establishment when available. Missing diagnostic information is treated as unknown, not as confirmation of a working Tor connection. An established circuit does not independently verify every Bitcoin peer or the public exit IP address.
 
-For live circuit status, CoreGuard connects only to the loopback Tor ControlPort at `127.0.0.1:9051`, authenticates with Tor SAFECOOKIE, confirms that Tor's SOCKS listener matches Bitcoin Core's configured onion proxy, and issues read-only `GETINFO` requests plus a per-connection `SETEVENTS STREAM` subscription. The subscription reports source socket addresses for streams created while CoreGuard is listening; it does not change Tor's configuration. CoreGuard reads the configured Tor cookie to compute SAFECOOKIE responses; it does not retain the cookie or send configuration-changing control commands. Tor must expose a local ControlPort with SAFECOOKIE enabled and CoreGuard must be given read access to its cookie. Choose the cookie file or its containing folder and configure the port in **Settings → Node → Tor integration**.
+For live circuit status, CoreGuard connects only to the loopback Tor ControlPort at `127.0.0.1:9051`, authenticates with Tor SAFECOOKIE, confirms that Tor's SOCKS listener matches Bitcoin Core's configured onion proxy, and issues read-only `GETINFO` requests plus a per-connection `SETEVENTS STREAM` subscription. The subscription reports source socket addresses for streams created while CoreGuard is listening; it does not change Tor's configuration. The current development source bounds tracked stream mappings to 4,096 and applies a five-second deadline to each control command. CoreGuard reads the configured Tor cookie to compute SAFECOOKIE responses; it does not retain the cookie or send configuration-changing control commands. Tor must expose a local ControlPort with SAFECOOKIE enabled and CoreGuard must be given read access to its cookie. Choose the cookie file or its containing folder and configure the port in **Settings → Node → Tor integration**.
 
 When Bitcoin Core is unavailable, automatic RPC retries back off from 5 seconds up to 60 seconds. A manual Refresh bypasses the delay. The Tor Control row identifies common local ControlPort, authentication, and SOCKS-listener configuration problems separately.
 
@@ -83,7 +85,6 @@ For Tor ControlPort setup and troubleshooting, see [docs/tor-setup.md](docs/tor-
 The Actions workflow has an optional manual **Run the opt-in live Tor compatibility check** input. Enable it when dispatching the workflow to install Tor and run the live compatibility test; routine CI does not start Tor for this check.
 
 Bitcoin Core warnings from `getblockchaininfo` and `getnetworkinfo` change the menu-bar status icon, appear in its tooltip, and trigger a local notification when a new warning arrives.
-
 
 ## Development and contribution
 
