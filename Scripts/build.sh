@@ -30,13 +30,13 @@ while (($#)); do
             shift 2
             ;;
         --help)
-            echo "Usage: ./scripts/build.sh [--install] [--output APP_PATH]"
+            echo "Usage: ./Scripts/build.sh [--install] [--output APP_PATH]"
             echo "Default: build to $OUTPUT_APP without installing."
             exit 0
             ;;
         *)
             echo "Unknown option: $1" >&2
-            echo "Usage: ./scripts/build.sh [--install] [--output APP_PATH]" >&2
+            echo "Usage: ./Scripts/build.sh [--install] [--output APP_PATH]" >&2
             exit 2
             ;;
     esac

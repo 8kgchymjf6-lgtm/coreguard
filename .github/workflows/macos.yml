@@ -30,11 +30,11 @@ jobs:
       - name: Check Swift formatting
         run: swift format lint --strict Sources/*.swift Tests/*.swift
       - name: Check shell scripts
-        run: for file in Tests/*.sh scripts/*.sh; do bash -n "$file"; done
+        run: for file in Tests/*.sh Scripts/*.sh; do bash -n "$file"; done
       - name: Run tests
         run: ./Tests/run-tests.sh
       - name: Build app
-        run: ./scripts/build.sh --output "$RUNNER_TEMP/CoreGuard.app"
+        run: ./Scripts/build.sh --output "$RUNNER_TEMP/CoreGuard.app"
       - name: Verify app architecture
         run: test "$(lipo -archs "$RUNNER_TEMP/CoreGuard.app/Contents/MacOS/CoreGuard")" = arm64
 
