@@ -20,7 +20,12 @@ printf '%s\n' "$review_data"
 3. Open the menu bar panel to verify the dashboard. The node starts with no peers, which can be expected in this isolated setup.
 4. To finish, stop the isolated node with `bitcoin-cli -regtest -datadir="$review_data" stop` in the same shell.
 
-For direct distribution, `scripts/release.sh` supports notarizing a Developer ID-signed build.
+For direct distribution, sign the build with an Apple Developer ID Application
+certificate and configure a `notarytool` Keychain profile. Run
+`./scripts/release.sh PATH_TO_APP KEYCHAIN_PROFILE` to notarize and staple the
+bundle. The script reopens its output ZIP and verifies the signature, stapled
+ticket and Gatekeeper assessment before writing the final archive.
+
 Before publishing a direct-download release, extract the final ZIP in a clean location on a separate Mac, verify the
 signature and Gatekeeper assessment, and launch the app on the oldest supported
 macOS version. Upload the ZIP and its checksum to a GitHub release draft before
