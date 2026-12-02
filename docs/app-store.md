@@ -21,3 +21,7 @@ printf '%s\n' "$review_data"
 4. To finish, stop the isolated node with `bitcoin-cli -regtest -datadir="$review_data" stop` in the same shell.
 
 For direct distribution, `scripts/release.sh` supports notarizing a Developer ID-signed build.
+Before publishing a direct-download release, extract the final ZIP in a clean location on a separate Mac, verify the
+signature and Gatekeeper assessment, and launch the app on the oldest supported
+macOS version. Upload the ZIP and its checksum to a GitHub release draft before
+publishing, because immutable releases lock their assets and tag on publication.

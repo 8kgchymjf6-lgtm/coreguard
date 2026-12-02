@@ -1,20 +1,23 @@
-name: Swift CodeQL
+name: CodeQL
 
 on:
   push:
     branches: [main]
     paths:
       - 'Sources/**'
-      - '.github/workflows/swift-codeql.yml'
+      - '.github/workflows/**'
   pull_request:
     branches: [main]
     paths:
       - 'Sources/**'
-      - '.github/workflows/swift-codeql.yml'
+      - '.github/workflows/**'
   workflow_dispatch:
+  schedule:
+    - cron: "31 4 * * 2"
 
 permissions:
   contents: read
+  security-events: write
 
 jobs:
   swift-analysis:
@@ -50,8 +53,7 @@ jobs:
         uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4
         with:
           output: ${{ runner.temp }}/swift-codeql-results
-          # The repository retains GitHub-managed CodeQL for Actions.
-          upload: never
+          upload: ${{ github.event_name == 'pull_request' && 'never' || 'always' }}
           upload-database: false
       - name: Verify Swift analysis results
         run: |
@@ -62,3 +64,22 @@ jobs:
             else error("Expected a CodeQL SARIF 2.1.0 report")
             end
           ' "$RUNNER_TEMP/swift-codeql-results/swift.sarif"
+
+
+  actions-analysis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4
+        with:
+          languages: actions
+          build-mode: none
+      - name: Analyze workflows
+        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4
+        with:
+          upload: ${{ github.event_name == 'pull_request' && 'never' || 'always' }}
+          upload-database: false
